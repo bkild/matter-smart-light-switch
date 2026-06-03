@@ -1,0 +1,29 @@
+x-idf-base: &idf-base
+  image: espressif/esp-matter:release-v1.5_idf_v5.4.1
+  working_dir: /project
+  entrypoint:
+    - /bin/bash
+    - /opt/project-entrypoint.sh
+  user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
+  volumes:
+    - ./firmware:/project
+    - ./docker/entrypoint.sh:/opt/project-entrypoint.sh:ro
+  environment:
+    HOME: /tmp
+    IDF_GIT_SAFE_DIR: /project
+    IDF_CCACHE_ENABLE: "1"
+    CCACHE_DIR: /project/.cache/ccache
+    ESP_PORT: "${ESP_PORT:-/dev/ttyACM0}"
+  stdin_open: true
+  tty: true
+
+services:
+  idf:
+    <<: *idf-base
+
+  idf-usb:
+    <<: *idf-base
+    devices:
+      - "${ESP_PORT:-/dev/ttyACM0}:${ESP_PORT:-/dev/ttyACM0}"
+    group_add:
+      - "${ESP_DEVICE_GID:-20}"

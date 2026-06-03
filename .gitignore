@@ -1,0 +1,11 @@
+# Local Docker settings
+.env
+
+# ESP-IDF generated files
+firmware/build/
+firmware/managed_components/
+firmware/sdkconfig
+firmware/sdkconfig.old
+
+# Compiler cache
+firmware/.cache/
